@@ -75,7 +75,8 @@ ym(COUNTER_ID, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:tru
 
 3. Настройте цели:
    - клик по кнопке отправки формы заявки (`#lead-form submit`);
-   - переход в Telegram `@bayer_iz_kitaya_ru`;
+   - переход в бот заявок `@bayer_china_zayavki_bot`;
+   - клик «Подписаться на канал» (`https://t.me/bayer_iz_kitaya_ru`);
    - клик по кнопке оформления чек-листа (`a[data-payment]`);
    - переходы на `/services.html` и `/warehouse.html`.
 
