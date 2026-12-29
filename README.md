@@ -7,6 +7,7 @@
 
 Публичный адрес: https://alladinsharaf001-rgb.github.io/bayer-1688-site/
 
-Связь: [Telegram @bayer_iz_kitaya_ru](https://t.me/bayer_iz_kitaya_ru)
+Заявки: [бот @bayer_china_zayavki_bot](https://t.me/bayer_china_zayavki_bot)  
+Канал: [Подписаться на канал](https://t.me/bayer_iz_kitaya_ru)
 
 Подробности по SEO, Метрике и реквизитам — в `SEO.md`.

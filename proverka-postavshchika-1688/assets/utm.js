@@ -13,6 +13,7 @@
     if (!href) return;
     try {
       var u = new URL(href, location.href);
+      if (u.hostname === "t.me") return;
       KEYS.forEach(function (k) { if (saved[k] && !u.searchParams.get(k)) u.searchParams.set(k, saved[k]); });
       a.setAttribute("href", u.toString());
     } catch (e) {}
@@ -57,7 +58,7 @@
     });
   });
 
-  // Buyer request form -> Telegram @bayer_iz_kitaya_ru + mailto fallback + copy
+  // Buyer request form -> lead bot + copy
   var form = document.getElementById("lead-form");
   if (form) {
     function buildLeadText() {
@@ -80,9 +81,10 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = buildLeadText();
-      var tgUrl = "https://t.me/bayer_iz_kitaya_ru?text=" + encodeURIComponent(text);
-      window.open(tgUrl, "_blank", "noopener");
-      showToast("Открываем Telegram с заполненной заявкой.");
+      var botUrl = "https://t.me/bayer_china_zayavki_bot?start=site_index";
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+      window.open(botUrl, "_blank", "noopener");
+      showToast("Текст заявки скопирован. Открываем бота — вставьте заявку в чат.");
     });
 
     var mailBtn = document.getElementById("lead-mailto");
@@ -90,10 +92,11 @@
       mailBtn.addEventListener("click", function (e) {
         e.preventDefault();
         var text = buildLeadText();
-        var href = mailBtn.getAttribute("href") || "https://t.me/bayer_iz_kitaya_ru";
+        var href = mailBtn.getAttribute("href") || "https://t.me/bayer_china_zayavki_bot?start=site_index";
         if (href.indexOf("t.me/") !== -1) {
-          window.open(href.split("?")[0] + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-          showToast("Открываем Telegram с заполненной заявкой.");
+          if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+          window.open(href, "_blank", "noopener");
+          showToast("Текст заявки скопирован. Открываем бота — вставьте заявку в чат.");
           return;
         }
         var email = mailBtn.getAttribute("data-email") || "";
