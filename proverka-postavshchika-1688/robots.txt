@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /bayer-1688-site/proverka-postavshchika-1688/offer.html
+Disallow: /bayer-1688-site/proverka-postavshchika-1688/privacy.html
+
+Sitemap: https://alladinsharaf001-rgb.github.io/bayer-1688-site/sitemap.xml
